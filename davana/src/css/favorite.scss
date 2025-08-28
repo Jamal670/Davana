@@ -1,0 +1,151 @@
+@use './general.scss';
+
+.favorite-container {
+    display: flex;
+    justify-content: center;
+    padding-top: 5rem;
+    border-top: 2px solid general.$border-color;
+
+    .favorite-content-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .test {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .favorite-label {
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: general.$primary-color;
+            width: 42vw;
+        }
+
+        .favorite-items {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            width: 42vw;
+
+            .favorite-item {
+                background-color: general.$lite-background-color;
+                display: grid;
+                grid-template-columns: 25% 50% 25%;
+                border-radius: 5px;
+
+                .item-img {
+                    padding: .8rem;
+
+                    & img {
+                        width:100%;
+                        height:100%;
+                        border-radius: 5px;
+                    }
+                }
+
+                .item-details {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    justify-content: space-around;
+                    margin: 2rem 1rem;
+
+                    & #item-name {
+                        font-weight: 600;
+                        font-size: 1.2rem;
+                    }
+                    & #item-price {
+                        font-size: 1.2rem;
+                        color: general.$icon-btn-color;
+                        font-weight: 500;
+                    }
+                    
+                }
+
+                .x-icon {
+                    position: relative;
+                    cursor: pointer;
+                    & .icon {
+                        position: absolute;
+                        right: 1.2rem;
+                        top: 0.8rem;
+                    }
+                }
+            }
+        }
+
+        .test .continue-btn {
+            padding: 2rem 0;
+            width: 80%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            & button {
+                background-color: general.$primary-color;
+                color: general.$secondary-primary-color;
+                border: 1px solid general.$primary-color;
+                padding: 1rem 7rem;
+                font-size: 1rem;
+                border-radius: 3rem;
+                @include general.transition(background-color);
+
+                &:hover {
+                    background-color: general.$secondary-primary-color;
+                    color: general.$primary-color;
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+
+    
+}
+
+/* عندما تكون اللغة عربية (rtl) */
+body[dir="rtl"] {
+    svg.svg-inline--fa.fa-x.icon {
+        top: 0.8rem;
+        left: 1.2rem !important;
+        right: unset !important;
+    }
+}
+
+
+
+@media (max-width: 480px) {
+    .favorite-container .favorite-content-container .favorite-items {
+        width: 86vw;
+    }    
+
+    .favorite-container .favorite-content-container .favorite-label {
+        width: 86vw;
+        font-size: 1.5rem;
+    }
+
+    .favorite-container .favorite-content-container .test .continue-btn button {
+        padding: .8rem 4rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .favorite-container .favorite-content-container .favorite-label {
+        width: 64vw;
+        font-size: 1.8rem;
+    }
+
+    .favorite-container .favorite-content-container .favorite-items {
+        width: 64vw;
+    }   
+
+    .favorite-container .favorite-content-container .test .continue-btn button {
+        padding: .8rem 4rem;
+    }
+}

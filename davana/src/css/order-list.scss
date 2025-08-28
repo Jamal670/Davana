@@ -1,0 +1,257 @@
+@use './general.scss';
+
+.order-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .order-list-label {
+        font-size: 2rem;
+        font-weight: 600;
+        color: general.$primary-color;
+    }
+
+    .dashboard-path {
+        color: general.$icon-btn-color;
+    }
+
+    .btns-container {
+        display: flex;
+        justify-content: space-between;
+
+        .order-type {
+            display: flex;
+            gap: 2rem;
+    
+            .order-type-btn {
+                padding: .3rem 1rem;
+                font-size: 1.1rem;
+                color: general.$primary-color;
+                background-color: general.$secondary-primary-color;
+                border: 1px solid general.$primary-color;
+                border-radius: 5px;
+    
+                @include general.transition(background-color);
+    
+                &:hover {
+                    background-color: general.$primary-color;
+                    color: general.$secondary-primary-color;
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+
+    .order-list-table-container {
+        padding: 1rem 0 0 0;
+    }
+
+    .order-list-table {
+        background-color: general.$lite-background-color;
+        padding: 1rem;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        /* justify-content: space-around; */
+    }
+
+    .header-row {
+        color: #232321CC;
+        padding-bottom: 13px;
+        display: flex;
+        width: 100%;
+        justify-content: space-around;
+        border-bottom: 1px solid general.$border-color;
+    }
+
+    .body-row {
+        cursor: pointer;
+        text-align: center;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        border-bottom: 1px solid general.$border-color;
+        /* justify-content: space-around; */
+
+        & td {
+            padding: 1rem;
+        }
+
+        & .icon-td {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .status-icon {
+            font-size: 0.8rem;
+        }
+    }
+
+    .nav-btns {
+        display: flex;
+        justify-content: flex-start;
+        gap: 1rem;
+        padding: 1rem;
+
+        & .nav-btn {
+            border: 1px solid general.$border-color;
+            padding: 0.3rem .7rem;
+            background-color: general.$secondary-primary-color;
+            border-radius: 5px;
+            @include general.transition(color);
+            @include general.transition(border);
+
+            &:hover {
+                cursor: pointer;
+                border: 1px solid general.$primary-color;
+                color: general.$primary-color;
+            }
+
+            &::after {
+                background-color: general.$primary-color;
+                border:  1px solid general.$primary-color;
+                color: general.$secondary-primary-color;
+            }
+        }
+    }
+
+    .search-bar {
+        border-radius: 20px;
+        height: 2rem;
+        border: 1px hsl(0deg 0% 85.83% / 54%) solid;
+        background-color: hsl(0deg 0% 85.83% / 54%);
+        padding-left: 10px;
+        width: 17rem;
+
+        transition: width 0.6s ease, opacity 0.6s ease;
+
+        &.active {
+            width: 15rem;
+            opacity: 1;
+        }
+        
+        &:focus {
+            outline: none;
+        }
+    }
+
+    
+    .icon {
+        background: none;
+        border: none;
+        font-size: 1.4rem;
+        margin: 0.2rem 0.4rem 0.2rem 1.5rem;
+        cursor: pointer;
+        color: general.$icon-btn-color;
+
+        & button {
+            background: none;
+            border: none;
+        }
+    }
+
+    .search-bar-container {
+        display: flex;
+        align-items: center;
+    }
+
+}
+
+@media (max-width: 375px)  {
+    .header-item, .table-values-item {
+        font-size: 0.5rem;
+        white-space: nowrap;
+    }
+    .order-list-container .btns-container {
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    .order-list-container .icon {
+        margin: 0.2rem 0.4rem 0.2rem 0.5rem;
+    }
+
+    .order-list-container .btns-container .order-type {
+        gap: 1rem;
+    }
+
+    .order-list-container .search-bar {
+        width: 9rem;
+    }
+    
+    .order-list-container .nav-btns {
+        flex-wrap: wrap;
+    }
+
+    .order-list-container .btns-container .order-type .order-type-btn {
+        padding: 0.3rem .7rem;
+        font-size: .9rem;
+        color: #4747FF;
+        background-color: #fff;
+        border: 1px solid #4747FF;
+        border-radius: 5px;
+        transition: background-color 0.2s;
+    }
+}
+
+body[dir="rtl"] {
+    .order-list-container .search-bar {
+        padding-right: 10px;
+    }
+
+    .order-list-container .icon {
+        margin: 0.2rem 0.4rem 0.2rem 0.5rem;
+    }
+}
+
+
+
+@media (min-width: 376px) and (max-width: 480px) {
+    .main-order-details-container .order-details-container .section-two-order-list .total-container {
+        display: flex;
+        justify-content: center;
+    }
+    .order-list-container .btns-container {
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    .order-list-container .icon {
+        margin: 0.2rem 0.4rem 0.2rem 0.5rem;
+    }
+
+    .order-list-container .btns-container .order-type {
+        gap: 1rem;
+    }
+
+    .order-list-container .search-bar {
+        width: 9rem;
+    }
+
+    .header-item, .table-values-item {
+        font-size: 0.7rem;
+    }
+
+    .order-list-container .nav-btns {
+        flex-wrap: wrap;
+    }
+
+    .order-list-container .btns-container .order-type .order-type-btn {
+        padding: 0.3rem .7rem;
+        font-size: .9rem;
+        color: #4747FF;
+        background-color: #fff;
+        border: 1px solid #4747FF;
+        border-radius: 5px;
+        transition: background-color 0.2s;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .admin-dashboard-main-container {
+        display: flex;
+        flex-direction: column;
+    }
+}

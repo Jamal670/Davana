@@ -1,0 +1,314 @@
+@use './general.scss';
+
+.all-users-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .all-users-label {
+        font-size: 2rem;
+        font-weight: 600;
+        color: general.$primary-color;
+    }
+
+    .all-users-path {
+        color: general.$icon-btn-color;
+    }
+
+    .all-users-table-container {
+        padding: 1rem 0 0 0;
+    }
+
+    .all-users-table {
+        background-color: general.$lite-background-color;
+        padding: 1rem;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        /* justify-content: space-around; */
+    }
+
+    .header-row {
+        color: #232321CC;
+        padding-bottom: 13px;
+        display: flex;
+        width: 100%;
+        justify-content: space-around;
+        border-bottom: 1px solid general.$border-color;
+    }
+
+    .body-row {
+        cursor: pointer;
+        text-align: center;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        border-bottom: 1px solid general.$border-color;
+        /* justify-content: space-around; */
+
+        & td {
+            padding: 1rem;
+        }
+
+        & .icon-td {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .status-icon {
+            font-size: 0.8rem;
+        }
+    }
+
+    .nav-btns {
+        display: flex;
+        justify-content: flex-start;
+        gap: 1rem;
+        padding: 1rem;
+
+        & .nav-btn {
+            border: 1px solid general.$border-color;
+            padding: 0.3rem .7rem;
+            background-color: general.$secondary-primary-color;
+            border-radius: 5px;
+            @include general.transition(color);
+            @include general.transition(border);
+
+            &:hover {
+                cursor: pointer;
+                border: 1px solid general.$primary-color;
+                color: general.$primary-color;
+            }
+
+            &::after {
+                background-color: general.$primary-color;
+                border:  1px solid general.$primary-color;
+                color: general.$secondary-primary-color;
+            }
+        }
+    }
+
+    .search-bar {
+        border-radius: 20px;
+        height: 2rem;
+        border: 1px hsl(0deg 0% 85.83% / 54%) solid;
+        background-color: hsl(0deg 0% 85.83% / 54%);
+        padding-left: 10px;
+        width: 17rem;
+
+        transition: width 0.6s ease, opacity 0.6s ease;
+
+        &.active {
+            width: 15rem;
+            opacity: 1;
+        }
+        
+        &:focus {
+            outline: none;
+        }
+    }
+
+    
+    .icon {
+        background: none;
+        border: none;
+        font-size: 1.4rem;
+        margin: 0.2rem 0.4rem 0.2rem 1.5rem;
+        cursor: pointer;
+        color: general.$icon-btn-color;
+
+        & button {
+            background: none;
+            border: none;
+        }
+    }
+
+    .search-bar-div {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .modal-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+
+        .btns-section-one {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+    }
+
+    .button {
+        width: 100%;
+
+        
+    }
+
+    .save-btn-all-users,
+    .cancel-btn-all-users,
+    .delete-btn-all-users {
+        cursor: pointer;
+        padding: 0.5rem 1.5rem;
+        border-radius: 5px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        @include general.transition(background-color);
+
+        &:hover {
+            color: general.$primary-color;
+        }
+    }
+
+    .save-btn-all-users {
+        background-color: general.$primary-color;
+        color: general.$secondary-primary-color;
+        border: 1px solid general.$primary-color;
+        &:hover {
+            background-color: general.$secondary-primary-color;
+            color: general.$primary-color;
+        }
+    }
+
+
+    .cancel-btn-all-users {
+        border: 1px solid general.$primary-color;
+        color: general.$primary-color;
+        background-color: general.$secondary-primary-color;
+
+        @include general.transition(background-color);
+
+        &:hover {
+            background-color: general.$primary-color;
+            color: general.$secondary-primary-color;
+        }
+    }
+
+    .delete-btn-all-users {
+        background-color: general.$red-color;
+        color: general.$secondary-primary-color;
+        border: 1px solid general.$red-color;
+
+        @include general.transition(background-color);
+
+        &:hover {
+            background-color: general.$secondary-primary-color;
+            color: general.$red-color;
+            cursor: pointer;
+        }
+    }
+
+    .modal {
+            padding: 2rem;
+    }
+
+}
+
+body[dir="rtl"] {
+    .order-list-container .search-bar {
+        padding-right: 10px;
+    }
+
+    .admin-dashboard-main-container .content-contatiner {
+        padding: 1rem 2rem 1rem 1rem;
+    }
+}
+
+
+@media (max-width: 375px)  {
+    .all-users-container .search-bar-div {
+        justify-content: flex-start;
+    }
+
+    .all-users-container .icon {
+        font-size: 1.1rem;
+        margin: 0.2rem 0.4rem 0.2rem 0rem;
+    }
+
+    .all-users-container .all-users-table-container {
+        padding: unset;
+    }
+
+    .all-users-container .search-bar {
+        height: 1.5rem;
+        width: 10rem;
+    }
+    .all-users-container .body-row td {
+        padding: .3rem;
+    }
+
+    .all-users-container .nav-btns {
+        flex-wrap: wrap;
+    }
+
+    .all-users-container .all-users-table {
+        padding: .5rem;
+    }
+}
+
+@media (min-width: 376px) and (max-width: 480px) {
+    .all-users-container .search-bar-div {
+        justify-content: flex-start;
+    }
+
+    .all-users-container .icon {
+        font-size: 1.2rem;
+        margin: 0.2rem 0.4rem 0.2rem 0rem;
+    }
+
+    .all-users-container .all-users-table-container {
+        padding: unset;
+    }
+
+    .all-users-container .search-bar {
+        height: 1.7rem;
+        width: 12rem;
+    }
+    .all-users-container .body-row td {
+        padding: .5rem;
+    }
+
+    .all-users-container .nav-btns {
+        flex-wrap: wrap;
+    }
+
+    .header-item, .table-values-item {
+        font-size: 0.5rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+
+}
+
+body[dir="rtl"] {
+    .all-users-container .search-bar {
+        padding-right: 10px;
+    }
+
+    .all-users-container .icon {
+        margin: 0.2rem 0.4rem 0.2rem 0.5rem;
+    }
+}
+.password-input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #666;
+}
+
+.password-toggle-btn:hover {
+    color: #000;
+}

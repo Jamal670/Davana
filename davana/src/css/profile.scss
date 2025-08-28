@@ -1,0 +1,517 @@
+@use './general.scss';
+
+.profile-container {
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 3rem;
+
+    border-top: 2px solid general.$border-color;
+
+    .profile-form {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+            
+        width: 45vw;
+
+        .profile-label {
+            @include general.label();
+        }
+
+        & form {
+            @extend .profile-form;
+
+            & input {
+                height: 1.8rem;
+                width: 23vw;
+                padding: 5px;
+                margin: 0.5rem 0;
+                border: 1px solid rgb(128, 128, 128);
+                border-radius: 2px;
+                font-size: 14px;
+                font-weight: 700;
+
+                &:focus {
+                    border: 1px solid general.$primary-color;
+                    outline: 1px solid general.$primary-color;
+                }
+            }
+
+            .input-div {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+                & label {
+                    font-weight: 600;
+                    color: rgb(114, 114, 114);
+                }
+            }
+        }
+
+        & .profile-btns {
+            display: flex;
+            justify-content: flex-end;
+            gap: .5rem;
+            margin-top: 2rem;
+
+            & button {
+                font-size: .8rem;
+                font-weight: 600;
+                padding: .35rem 2rem;
+                border-radius: 2rem;
+            }
+
+            & .edit-btn {
+                background-color: general.$primary-color;
+                color: general.$secondary-primary-color;
+                border: 1px solid general.$primary-color;
+
+                @include general.transition(background-color);
+
+                &:hover {
+                    background-color: general.$secondary-primary-color;
+                    color: general.$primary-color;
+                    cursor: pointer;
+                }
+            }
+
+            & .delete-btn {
+                background-color: general.$secondary-primary-color;
+                color: general.$red-color;
+                border: 1px solid general.$red-color;
+
+                @include general.transition(background-color);
+
+                &:hover {
+                    background-color: general.$red-color;
+                    color: general.$secondary-primary-color;
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+
+    .profile-payment-cards {
+        margin: 3rem 0;
+
+        .your-cards {
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            .cards-label {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1rem;
+
+                & .your-cards-lable {
+                    font-size: 1.5rem;
+                    font-weight: 500;
+                    margin-left: 2rem;
+                    color: general.$primary-color;
+                }
+            }
+
+            .none-border-btn {
+                margin-right: 1.9rem;
+                font-size: .9rem;
+                background: none;
+                border: none;
+                color: #726B6B;
+                cursor: pointer;
+            }
+
+            
+
+            .cards-container-1 {
+                display: flex;
+                flex-direction: column;
+                width: 50vw;
+                justify-content: space-between;
+                padding: 1.2rem 0;
+                gap: 1rem;
+                color: general.$icon-btn-color;
+
+                .card-container {
+                    display: flex;
+                    justify-content: space-around;
+                    align-items: center;
+                    gap: 1rem;
+                }
+                
+                .card {
+                    width: fit-content;
+                    border: 2px solid rgba(128, 128, 128, 0.5);
+                    padding: .2rem 2rem .2rem 1.2rem;
+                    border-radius: 2px;
+                    & form {
+                        display: grid;
+                        grid-template-columns: 60% 20% 20%;
+                        align-items: center;
+                        gap: 1rem;
+
+                        .your-card-section-one {
+                            display: flex;
+                            align-items: center;
+                            gap: 1rem;
+
+                            .card-icon-bank-name {
+                                @extend .your-card-section-one;
+                                gap: 1rem;
+                            }
+                        }
+
+                        .your-card-section-two {
+                            white-space: nowrap;
+                        }
+
+                        .cards-checkbox {
+                            margin-right: .3rem;
+                            width: 20px; /* Adjust as needed */
+                            height: 20px; /* Adjust as needed */
+                            cursor: pointer;
+                            appearance: none; /* Remove default checkbox styling */
+                            border: 2px solid general.$border-color; /* Add a border if needed */
+                            border-radius: 50%;
+                            position: relative;
+                        }
+                        
+                        /* Add a checked style */
+                        .cards-checkbox:checked {
+                            background-color: general.$icon-btn-color; /* Color when checked */
+                        }
+
+                        .edit-card-btn {
+                            font-size: 1rem;
+                        }
+
+                        .your-card-section-three {
+                            border-left: 1px general.$border-color solid;
+                        }
+                        
+                    }
+                }
+                
+            }
+
+            
+        }
+    }
+
+    
+    
+}
+
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.modal {
+    background-color: general.$secondary-primary-color;
+    width: 35vw;
+    padding: 1rem;
+    margin: 2rem;
+    border-radius: 8px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+
+    h3 {
+        font-size: 1.5rem;
+        color: general.$primary-color;
+        margin-bottom: 1.5rem;
+    }
+
+    .input-div {
+        margin-bottom: 1rem;
+        display: flex;
+        flex-direction: column;
+        
+        label {
+            font-weight: 600;
+            color: rgb(114, 114, 114);
+            margin-bottom: 0.5rem;
+        }
+
+        input {
+            height: 1.8rem;
+            padding: 5px;
+            border: 1px solid rgb(128, 128, 128);
+            border-radius: 2px;
+            font-size: 14px;
+            font-weight: 700;
+            &:focus {
+                border: 1px solid general.$primary-color;
+                outline: 1px solid general.$primary-color;
+            }
+        }
+    }
+
+    .modal-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+        margin-top: 1.5rem;
+
+        .save-btn,
+        .cancel-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            @include general.transition(background-color);
+
+            &:hover {
+                color: general.$primary-color;
+            }
+        }
+
+        .save-btn {
+            background-color: general.$primary-color;
+            color: general.$secondary-primary-color;
+            border: 1px solid general.$primary-color;
+            &:hover {
+                background-color: general.$secondary-primary-color;
+                color: general.$primary-color;
+            }
+        }
+
+        .cancel-btn {
+            background-color: general.$secondary-primary-color;
+            color: general.$red-color;
+            border: 1px solid general.$red-color;
+            &:hover {
+                background-color: general.$red-color;
+                color: general.$secondary-primary-color;
+            }
+        }
+    }
+}
+
+.delete-modal {
+    border-top:  10px solid #E5374B;
+
+    .delete-form {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: .5rem;
+
+        .delete-lable {
+            color: #E5374B;
+            font-size: 1.7rem;
+            font-weight: 700;
+        }
+
+        .delete-text {
+            color: general.$icon-btn-color;
+            text-align: center;
+        }
+
+        .delete-buttons {
+            padding: .4rem 4rem;
+        }
+
+        .save-btn {
+            background-color: general.$secondary-primary-color;
+            color: general.$primary-color;
+
+            &:hover {
+                background-color: general.$primary-color;
+                color: general.$secondary-primary-color;
+            }
+        }
+    }
+}
+
+
+/* عندما تكون اللغة عربية (rtl) */
+body[dir="rtl"] {
+    button.none-border-btn.edit-card-btn {
+        margin-right: 0 !important;
+        margin-left: 1.9rem;
+    }
+
+    .your-card-section-three {
+        border-left:none !important;
+        border-right: 1px rgba(128, 128, 128, 0.5) solid;
+    }
+
+    @media (max-width: 480px) {
+        .profile-container .profile-payment-cards {
+            width: 77vw;
+        }
+
+        .profile-container .profile-payment-cards .your-cards .cards-container-1 {
+            padding: 1.2rem 4rem;
+        }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+        .profile-container .profile-payment-cards {
+            width: 77vw;
+        }
+
+        .profile-container .profile-payment-cards .your-cards .cards-container-1 {
+            padding: 1.2rem 6rem;
+        }
+    }
+
+}
+
+@media (max-width: 480px) {
+    .profile-container .profile-form, .profile-container .profile-form form {
+        width: 75vw;
+    }
+
+    .profile-container .profile-form form input {
+        height: 1rem;
+    }
+
+    .profile-container .profile-form .profile-btns button {
+        padding: 0.35rem 1rem;
+    }
+
+    .profile-container .profile-payment-cards {
+        width: 88vw;
+    }
+
+    .profile-container .profile-payment-cards .your-cards .cards-container-1 {
+        display: flex;
+        flex-direction: column;
+        padding: 1.2rem 5.5rem;
+    }
+
+    .profile-container .profile-payment-cards .your-cards .cards-container-1 .card-container {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        gap: 1rem;
+        flex-direction: column;
+    }
+
+    .profile-container .profile-payment-cards .your-cards .cards-container-1 .card {
+        width: 63vw;
+    }
+
+    .profile-container .profile-payment-cards .your-cards .cards-container-1 .card form {
+        gap: 1.2rem;
+    }
+
+    .modal-overlay {
+        width: 100vw;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal {
+        width: 65vw;
+    }
+
+    .delete-modal .delete-form .delete-buttons {
+        padding: 0.4rem 2rem;
+    }
+
+    .modal .modal-buttons .save-btn, .modal .modal-buttons .cancel-btn {
+        font-size: 0.7rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .profile-container .profile-form, .profile-container .profile-form form {
+        width: 75vw;
+    }
+
+    .profile-container .profile-form form input {
+        height: 1rem;
+    }
+
+    .profile-container .profile-form .profile-btns button {
+        padding: 0.35rem 1rem;
+    }
+
+    .profile-container .profile-payment-cards {
+        width: 88vw;
+    }
+
+    .profile-container .profile-payment-cards .your-cards .cards-container-1 {
+        display: flex;
+        flex-direction: column;
+        padding: 1.2rem 8.5rem;
+    }
+
+    .profile-container .profile-payment-cards .your-cards .cards-container-1 .card-container {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        gap: 1rem;
+        flex-direction: column;
+    }
+
+    .profile-container .profile-payment-cards .your-cards .cards-container-1 .card {
+        width: 45vw;
+    }
+
+    .profile-container .profile-payment-cards .your-cards .cards-container-1 .card form {
+        gap: 1.2rem;
+    }
+
+    .modal-overlay {
+        width: 100vw;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal {
+        width: 65vw;
+    }
+
+    .delete-modal .delete-form .delete-buttons {
+        padding: 0.4rem 3rem;
+    }
+
+    .modal .modal-buttons .save-btn, .modal .modal-buttons .cancel-btn {
+        font-size: 1rem;
+    }
+}
+
+.password-input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    input {
+        flex: 1;
+        padding-right: 40px; // Space for the icon
+    }
+
+    .toggle-password-btn {
+        position: absolute;
+        right: 10px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #666;
+
+        &:hover {
+            color: #000;
+        }
+    }
+}

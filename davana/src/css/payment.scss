@@ -1,0 +1,573 @@
+@use './general.scss';
+
+.payment-container {
+    border-top: 2px solid general.$border-color;
+    display: grid;
+    grid-template-columns: 60vw 40vw;
+
+    .payment-section-one {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 3rem;
+
+        .client-info {
+            width: 100%;
+            .address-label {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+                color: general.$primary-color;
+                width: 80%;
+            }
+
+            & form {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+
+                input {
+                    height: 1.8rem;
+                    width: 23vw;
+                    padding: 5px;
+                    margin: 0.5rem 0;
+                    border: 1px solid rgb(128, 128, 128);
+                    border-radius: 4px;
+                    font-size: 14px;
+                    font-weight: 700;
+    
+                    &:focus {
+                        border: 1px solid general.$icon-btn-color;
+                    }
+                }
+
+                .textarea {
+                    height: auto;
+                    width: 49vw;
+                    font-weight: 700;
+                    @extend input
+                }
+
+                & .inputs-flex {
+                    display: flex;
+                    gap: 1.5rem;
+
+                    & div {
+                        display: flex;
+                        flex-direction: column;
+                    }
+                }
+
+                .checkbox-container {
+                    display: flex;
+                    justify-content: flex-start;
+                    align-items: center;
+
+                    & input {
+                        margin-right: .3rem;
+                        width: fit-content;
+                        cursor: pointer;
+                        border-radius: 2px;
+                    }
+
+                    .payment-details-text {
+                        color: general.$icon-btn-color;
+                    }
+                }
+            }
+        }
+
+        .payment-form {
+            border-top: 1px solid general.$border-color;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            @extend .client-info;
+
+            form { 
+                & input {
+                    width: 49vw;
+                }
+            }
+
+            .div-gap {
+                display: flex;
+                gap: 1rem;
+                width: 50vw;
+            }
+
+            .promo-input {
+                width: 36.2rem;
+                border-radius: 0;
+            }
+
+            .apply-btn {
+                background-color: #4747FF;
+                color: #fff;
+                border: 1px solid #4747FF;
+                width: 5rem;
+                text-align: center;
+                height: 1.8rem;
+                font-size: 1rem;
+                font-weight: 700;
+                border-radius: 0;
+                @include general.transition(background-color);
+
+                &:hover {
+                    background-color: general.$secondary-primary-color;
+                    color: general.$primary-color;
+                    cursor: pointer;
+                }
+            }
+        }
+
+        .your-cards {
+            margin-top: 1rem;
+            .your-cards-lable {
+                @extend .address-label;
+            }
+
+            .cards-container {
+                display: flex;
+                width: 50vw;
+                justify-content: space-between;
+                padding: 1.2rem 0;
+                gap: 1rem;
+                color: general.$icon-btn-color;
+                
+                .card {
+                    width: 100%;
+                    border: 2px solid general.$border-color;
+                    padding: 0rem 1rem;
+                    border-radius: 2px;
+                    & form {
+                        display: grid;
+                        grid-template-columns: 80% 20%;
+                        align-items: center;
+
+                        .your-card-section-one {
+                            display: flex;
+                            align-items: center;
+                            gap: 1rem;
+
+                            .card-icon-bank-name {
+                                @extend .your-card-section-one;
+                                gap: 1rem;
+                            }
+                        }
+
+                        .your-card-section-two {
+                            white-space: nowrap;
+                        }
+
+                        .cards-checkbox {
+                            margin-right: .3rem;
+                            width: 20px; /* Adjust as needed */
+                            height: 20px; /* Adjust as needed */
+                            cursor: pointer;
+                            appearance: none; /* Remove default checkbox styling */
+                            border: 2px solid general.$border-color; /* Add a border if needed */
+                            border-radius: 50%;
+                            position: relative;
+                        }
+                        
+                        /* Add a checked style */
+                        .cards-checkbox:checked {
+                            background-color: general.$icon-btn-color; /* Color when checked */
+                        }
+                        
+                    }
+                }
+                
+            }
+
+            
+        }
+
+        .continue-btn {
+            margin-top: 1rem;
+            & button {
+                background-color: general.$primary-color;
+                color: general.$secondary-primary-color;
+                border: 1px solid general.$primary-color;
+                width: 50vw;
+                padding: .6rem 3rem;
+                font-size: 1.2rem;
+                border-radius: 3rem;
+                @include general.transition(background-color);
+
+                &:hover {
+                    background-color: general.$secondary-primary-color;
+                    color: general.$primary-color;
+                    cursor: pointer;
+                }
+            }
+        } 
+    }
+
+    .order-summary-container {
+        position: relative;
+        width: 100%;
+
+        .section-two-container {
+            display: flex;
+            background-color: general.$lite-background-color;
+            border-bottom-left-radius: 15px;
+            flex-direction: column;
+            align-items: center;
+
+            padding: 4rem 0;
+
+            .summary-items {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 80%;
+                height: 100%;
+
+                .cart-label-container {
+                    font-size: 1.2rem;
+                    font-weight: 700;
+                    margin-bottom: 1rem;
+                    color: #4747FF;
+                    width: 100%;
+                    text-align: center;
+                }
+
+                .items-container {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    width: 100%;
+
+                    .cart-item {
+                        border-top: 1px solid general.$border-color;
+                        border-bottom: 1px solid general.$border-color;
+                        padding: .5rem 0;
+                        display: grid;
+                        grid-template-columns: 25% 50% 25%;
+
+                        .item-img {
+                            // padding: .8rem;
+        
+                            & img {
+                                width:100%;
+                                height:95%;
+                                border-radius: 5px;
+                            }
+                        }
+
+                        .item-details {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+                            justify-content: space-around;
+                            margin: 1rem 1rem;
+        
+                            & #item-name {
+                                font-weight: 600;
+                                font-size: 1.2rem;
+                            }
+                            & #item-price {
+                                font-size: 1.2rem;
+                            }
+                            
+                        }
+
+                        .x-icon {
+                            position: relative;
+                            cursor: pointer;
+                            & .icon-div {
+                                position: absolute;
+                                right: 1rem;
+                                top: 0rem;
+                            }
+
+                            & .item-qty {
+                                position: absolute;
+                                right: 0.2rem;
+                                bottom: .5rem;
+
+                                & input {
+                                    width: 1.8rem;
+                                }
+                            }
+                        }
+                    }
+
+                    .item-1 {
+                        border-bottom: none;
+                    }
+                }
+            }
+
+            .order-summary {
+                width: 80%;
+                margin-top: 2rem; 
+                .order-summary-content-container {
+                    width: 100%;
+
+                    .cart-label {
+                        font-size: 1.2rem;
+                        color: general.$primary-color;
+                        font-weight: 700;
+                    }
+    
+                    .section {
+                        padding: 1rem 0;
+                        margin: 1rem 0;
+                        border-top: 1px solid general.$border-color;
+                        border-bottom: 1px solid general.$border-color;
+                    }
+    
+                    .summary-sections-one {
+                        border-bottom : none;
+                    }
+    
+                    .sub-containers {
+                        display: flex;
+                        justify-content: space-between;
+                    }
+    
+                    .sub-label {
+                        color: general.$icon-btn-color;
+                        font-weight: 500;
+                    }
+                    
+                    .sub-label-2 {
+                        font-weight: 700;
+                    }
+                }
+            }
+        }
+    }
+
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+    
+    .modal-content {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 8px;
+        max-width: 400px;
+        width: 90%;
+        text-align: center;
+        position: relative;
+    }
+    
+    .verification-input {
+        margin-top: 1rem;
+        padding: 0.5rem;
+        width: 95%;
+    }
+    
+    .modal-footer {
+        margin-top: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+    }
+    
+    .cancel-button, .submit-button {
+        padding: 0.5rem 1rem;
+        border: 1px solid general.$primary-color;
+        cursor: pointer;
+        border-radius: 5px;
+
+        @include general.transition(background-color);
+
+        &:hover {
+            color: general.$primary-color;
+            background-color: general.$secondary-primary-color;
+        }
+    }
+    
+    h2 {
+        color: general.$primary-color;
+    }
+
+    .cancel-button {
+        background: general.$primary-color;
+        color: general.$secondary-primary-color;
+    }
+    
+    .submit-button {
+        background: general.$primary-color;
+        color: general.$secondary-primary-color;
+    }
+    
+    .resend-container {
+        margin-top: 1rem;
+    }
+    
+    .resend-button {
+        background: none;
+        border: none;
+        color: general.$primary-color;
+        cursor: pointer;
+    }
+    
+    .note {
+        font-size: 0.8rem;
+        color: #666;
+        margin-top: 1rem;
+    }
+    
+}
+
+.country-text {
+    color: red;
+    margin: 0;
+    margin-bottom: .5rem;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+/* عندما تكون اللغة عربية (rtl) */
+body[dir="rtl"] {
+    .payment-container .payment-section-one .client-info form .checkbox-container input, .payment-container .payment-section-one .payment-form form .checkbox-container input, .payment-container .payment-section-one .client-info form .checkbox-container .textarea, .payment-container .payment-section-one .payment-form form .checkbox-container .textarea {
+        margin-left: 0.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .payment-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .payment-container .payment-section-one .client-info form .inputs-flex, .payment-container .payment-section-one .payment-form form .inputs-flex {
+        display: flex;
+        gap: 0rem;
+        flex-direction: column;
+    }
+
+    .payment-container .payment-section-one .client-info form .textarea, .payment-container .payment-section-one .payment-form form .textarea {
+        width: 53vw;
+    }
+
+    .payment-container .payment-section-one .client-info form input, .payment-container .payment-section-one .payment-form form input, .payment-container .payment-section-one .client-info form .textarea, .payment-container .payment-section-one .payment-form form .textarea {
+        width: 53vw;
+    }
+
+    .payment-container .payment-section-one .payment-form .div-gap {
+        gap: 0;
+        flex-direction: column;
+    }
+
+    .payment-container .payment-section-one .your-cards .cards-container {
+        flex-direction: column;
+    }
+
+    .payment-container .payment-section-one .your-cards .cards-container .card {
+        padding: 0rem 2rem;
+    }
+
+    .payment-container .payment-section-one .continue-btn button {
+        width: 56vw;
+        padding: 0.5rem 2rem;
+        font-size: 1rem;
+    }
+
+    .payment-container .order-summary-container .section-two-container {
+        padding: 2rem 0;
+    }
+
+    .payment-container .order-summary-container .section-two-container .summary-items .cart-label-container {
+        font-size: 1.4rem;
+    }
+
+    .payment-container .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+    
+    .payment-container .modal-content {
+        max-width: 300px;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .payment-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .payment-container .payment-section-one .client-info form .inputs-flex, .payment-container .payment-section-one .payment-form form .inputs-flex {
+        display: flex;
+        gap: 0rem;
+        flex-direction: column;
+    }
+
+    .payment-container .payment-section-one .client-info form .textarea, .payment-container .payment-section-one .payment-form form .textarea {
+        width: 53vw;
+    }
+
+    .payment-container .payment-section-one .client-info form input, .payment-container .payment-section-one .payment-form form input, .payment-container .payment-section-one .client-info form .textarea, .payment-container .payment-section-one .payment-form form .textarea {
+        width: 53vw;
+    }
+
+    .payment-container .payment-section-one .payment-form .div-gap {
+        gap: 0;
+        flex-direction: column;
+    }
+
+    .payment-container .payment-section-one .your-cards .cards-container {
+        flex-direction: column;
+    }
+
+    .payment-container .payment-section-one .your-cards .cards-container .card {
+        padding: 0rem 2rem;
+    }
+
+    .payment-container .payment-section-one .continue-btn button {
+        width: 56vw;
+        padding: 0.5rem 2rem;
+        font-size: 1rem;
+    }
+
+    .payment-container .order-summary-container .section-two-container {
+        padding: 2rem 0;
+    }
+
+    .payment-container .order-summary-container .section-two-container .summary-items .cart-label-container {
+        font-size: 1.4rem;
+    }
+
+
+    .payment-container .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    .payment-container .modal-content {
+        max-width: 300px;
+    }
+}

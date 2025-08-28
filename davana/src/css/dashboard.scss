@@ -1,0 +1,216 @@
+@use 'general.scss';
+
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .dashboard-label {
+        font-size: 2rem;
+        font-weight: 600;
+        color: general.$primary-color;
+    }
+
+    .dashboard-path {
+        color: general.$icon-btn-color;
+    }
+
+    .dashboard-statistics {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .statistics-type {
+        display: flex;
+        gap: 2rem;
+
+        .statistics-btn {
+            padding: .3rem 1rem;
+            font-size: 1.1rem;
+            color: general.$primary-color;
+            background-color: general.$secondary-primary-color;
+            border: 1px solid general.$primary-color;
+            border-radius: 5px;
+
+            @include general.transition(background-color);
+
+            &:hover {
+                background-color: general.$primary-color;
+                color: general.$secondary-primary-color;
+                cursor: pointer;
+            }
+        }
+    }
+
+    .statistics-cards {
+        display: flex;
+        gap: 2rem;
+
+        .stati-card {
+            background-color: general.$card-background-color;
+            border-radius: 10px;
+            padding: 1rem;
+            width: 100%;
+
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+
+            .card-statistics-value {
+                font-weight: 500;
+                font-size: 1.1rem;
+            }
+        }
+    }
+
+    
+
+    .card-label {
+        font-size: 1.1rem;
+        font-weight: 500;
+        border-bottom: 1px solid;
+        padding-bottom: 1rem;
+        color: general.$primary-color;
+    }
+
+    .most-countries-and-best-sellers-container {
+        display: flex;
+        gap: 1rem;
+
+        .most-countries-card ,
+        .best-sellers-card {
+            background-color: general.$card-background-color;
+            border-radius: 10px;
+            padding: 1rem;
+            width: 100%;
+        }
+
+        .custom-card-label {
+            border-bottom:  1px solid ;
+            padding-bottom: 1rem;
+        }
+    }
+
+    .card-values {
+        display: flex;
+        flex-direction: column;
+        gap: .3rem;
+        align-items: center;
+    }
+
+    .flag-icon {
+        margin-right: .5rem;
+    }
+
+    .value {
+        margin: 1rem;
+        display: flex;
+        gap: 1rem;
+    }
+
+    .country-flag {
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
+    .product-img {
+        height: auto;
+        width: 20%;
+    }
+
+    .product-img-style {
+        width: 100%;
+        height: 100%;
+        
+        border-radius: 10px;
+    }
+
+    .value-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: .5rem;
+        width: 100%;
+    }
+
+    
+
+    .product-name {
+        font-size: 1.3rem;
+        font-weight: 500;
+        color: #393939;
+    }
+
+    .custom-value-content {
+        justify-content: flex-end;
+    }
+
+    .total {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .total-value,
+    .card-statistics-value {
+        color: green;
+    }
+
+    .custom-value {
+        border-bottom: 1px solid;
+        width: 65%;
+        color: general.$primary-color;
+    }
+
+    .custom-img-and-name-contaoner {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+
+    .download-card {
+        text-align: center;
+        padding: 1rem;
+        background-color: general.$card-background-color;
+        border-radius: 10px;
+        width: 25%;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        .download-btn{
+            cursor: pointer;
+            padding: .4rem 2rem;
+            font-size: 1.2rem;
+            background-color: general.$primary-color;
+            color: general.$secondary-primary-color;
+            border-radius: 5px;
+            border: 1px solid general.$primary-color;
+
+            @include general.transition(background-color);
+
+            &:hover {
+                background-color: general.$secondary-primary-color;
+                color: general.$primary-color;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container .statistics-cards,
+    .dashboard-container .most-countries-and-best-sellers-container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .dashboard-container .statistics-cards .stati-card,
+    .dashboard-container .download-card,
+    .dashboard-container .most-countries-and-best-sellers-container .most-countries-card, .dashboard-container .most-countries-and-best-sellers-container .best-sellers-card {
+        width: unset;
+    }
+
+    .admin-dashboard-main-container .content-contatiner {
+        padding: 1rem;
+    }
+}

@@ -1,0 +1,114 @@
+@use 'general.scss';
+
+.about-container,
+.terms-container,
+.privacy-policy-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5rem 17rem;
+    border-top: 2px solid general.$border-color;
+    color: general.$icon-btn-color;
+
+    .about-label,
+    .terms-label,
+    .privacy-policy-label {
+        color: general.$primary-color;
+        font-weight: bold;
+        font-size: 40px;
+        margin: 0rem 0 2rem 0rem;
+    }
+
+    .main-text {
+        margin-top: 2.5rem;
+        font-weight: 500;
+        font-size: 1.2rem;
+    }
+
+    .sub-labels {
+        font-weight: 600;
+        font-size: 1.2rem;
+    }
+
+    .sub-text {
+        font-size: 1rem;
+    }
+
+    .contact-us-ul {
+        & li span {
+            color: general.$primary-color;
+        }
+    }
+
+    .socail-media-ul {
+        & li a {
+            text-decoration: none;
+            @include general.transition(text-decoration); 
+            color: general.$primary-color;
+
+            &:hover {
+                text-decoration: underline;
+                cursor: pointer;
+            }
+        }
+    }
+
+    .terms {
+        .sub-text {
+            margin-left: 1.5rem;
+        }
+    }
+
+    .privacy-policy {
+        .sub-text {
+            margin-left: 1.5rem;
+        }
+    }
+}
+
+@media (max-width: 375px) {
+    .about-container,
+    .terms-container,
+    .privacy-policy-container {
+        padding: 5rem 3rem;
+    }
+
+    .terms-container .terms-label {
+        font-size: 29px;
+    }
+    
+    .privacy-policy-container .privacy-policy-label {
+        font-size: 35px;
+    }
+}
+
+@media (min-width: 376px) and (max-width: 768px) {
+    .about-container,
+    .terms-container,
+    .privacy-policy-container {
+        padding: 5rem 3rem;
+    }
+
+    .about-container-admin .modal {
+        width: 82vw;
+    }
+
+    .terms-container .terms-label {
+        font-size: 35px;
+    }
+}
+
+/* عندما تكون اللغة عربية (rtl) */
+body[dir="rtl"] {
+    .terms {
+        .sub-text {
+            margin-right: 1.5rem;
+        }
+    }
+
+    .privacy-policy {
+        .sub-text {
+            margin-left: 1.5rem;
+        }
+    }
+}

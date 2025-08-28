@@ -1,0 +1,749 @@
+@use './general.scss';
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px 0;
+    color: general.$icon-btn-color;
+    position: relative;
+}
+
+.section-one {
+    display: flex;
+    align-items: center;
+    margin-left: general.$section-side-margin;
+    margin-top: general.$section-top-margin;
+    margin-bottom: general.$section-top-margin;
+
+    .logo-img {
+        width: 15rem;
+        height: auto;
+    }
+
+    .nav-ul {
+        display: flex;
+        list-style: none;
+        padding: 0;
+    }
+
+    .nav-li {
+        font-size: 1.3rem;
+        margin-left: 1.7rem;
+        position: relative;
+        cursor: pointer;
+        @include general.transition(color);
+
+        &:hover {
+            color: general.$primary-color;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px; /* Underline thickness */
+            background-color: general.$primary-color; /* Underline color */
+            transform: scaleX(0); /* Initially hide the underline */
+            transform-origin: left; /* Animation starts from the left */
+            @include general.transition(transform);
+        }
+
+        &:hover::after {
+            transform: scaleX(1); /* Expand the underline to full width */
+        }
+    }
+}
+
+.section-two {
+    margin-right: 4rem;
+    margin-top: general.$section-top-margin;
+    margin-bottom: general.$section-top-margin;
+    display: flex;
+    align-items: center;
+    form {
+        opacity: 0;
+
+        .search-bar {
+            border-radius: 20px;
+            height: 1.65rem;
+            border: 1px hsl(0deg 0% 85.83% / 54%) solid;
+            background-color: hsl(0deg 0% 85.83% / 54%);
+            padding-left: 10px;
+            width: 0;
+            opacity: 0;
+
+            transition: width 0.6s ease, opacity 0.6s ease;
+
+            &.active {
+                width: 15rem;
+                opacity: 1;
+            }
+            
+            &:focus {
+                outline: none;
+            }
+        }
+
+    }
+
+    .language-container {
+        position: relative;
+    
+        .language-btn-container {
+            opacity: 0;
+            visibility: hidden;
+            @include general.transition(opacity);
+
+            position: absolute; 
+            top: 2.7rem; 
+            left: -5.6rem; 
+            display: flex; 
+            background-color: general.$dropDownMenuBackgroundColor;
+            padding: 10px 20px;
+            border: 1px general.$dropDownMenuBorderColor solid;
+            border-radius: 10px;
+        
+            .language-btn {
+                display: block; /* الأزرار في خط عمودي */
+                padding: 0.2rem 1.5rem;
+                font-size: 1rem;
+                border: 1px general.$btn-secondry-color solid;
+                background-color: white;
+                color: general.$btn-secondry-color;
+                cursor: pointer;
+                border-radius: 5px;
+
+                &.arabic {
+                    margin-right: 1rem;
+                }
+        
+                &:hover {
+                    background-color: general.$btn-secondry-color;
+                    color: white;
+
+                    @include general.transition(background-color);
+                }
+            }
+        }
+    }
+
+    .account-container {
+        position: relative;
+
+        .dropMenu-account-container {
+            opacity: 0;
+            visibility: hidden;
+            @include general.transition(opacity);
+            position: absolute; 
+            top: 3.5rem; 
+            left: -12.6rem; 
+            display: flex;
+            flex-direction: column; 
+            background-color: general.$dropDownMenuBackgroundColor;
+            padding: 10px 20px;
+            border: 1px general.$dropDownMenuBorderColor solid;
+            border-radius: 10px;
+
+            // @extend .language-btn-container;
+            // left: -2.6rem; 
+
+            .account-btn-contaainer {
+                display: flex;
+
+                .account-btn {
+                    display: block; /* الأزرار في خط عمودي */
+                    white-space: nowrap;
+                    padding: 0.2rem .8rem;
+                    font-size: 1rem;
+                    border: 1px general.$btn-secondry-color solid;
+                    background-color: white;
+                    color: general.$btn-secondry-color;
+                    cursor: pointer;
+                    border-radius: 5px;
+
+                    &:hover {
+                        background-color: general.$btn-secondry-color;
+                        color: white;
+    
+                        @include general.transition(background-color);
+                    }
+                }
+
+                .create-account {
+                    background-color:  general.$btn-secondry-color;
+                    color: white;
+                    &:hover {
+                        background-color: white;
+                        color: general.$btn-secondry-color;
+                    }
+                }
+
+                .sign-up {
+                    margin-right: .6rem;
+                }
+                
+            }
+
+            .account-list-container {
+                ul {
+                    list-style: none;
+                    white-space: nowrap;
+                    display: flex;
+                    flex-direction: column;
+                    padding: 0;
+    
+                    & li {
+                        margin-top: 10px;
+                        cursor: pointer;
+                        @include general.transition(transform);
+
+                        &:hover {
+                            transform: translateY(-0.2rem);
+                        }
+                    }
+                }
+
+                &.account-icons {
+                    margin-left: 5px;
+                }
+                
+                .account-icon-container {
+                    display: general.display('divInlineDisplay');
+                    margin-right: .5rem;
+                }
+
+                .order-icon-container {
+                    display: general.display('divInlineDisplay');
+                    margin-right: .3rem;
+                }
+            }
+           
+
+            
+        }
+    }
+
+    
+    .icon {
+        background: none;
+        border: none;
+        font-size: 1.3rem;
+        margin: 0.2rem 0rem 0.2rem 1.5rem;
+        cursor: pointer;
+        color: general.$icon-btn-color;
+
+        & button {
+            background: none;
+            border: none;
+        }
+    }
+
+    .icon-hover {
+        transform: translateY(0);
+        @include general.transition(transform);
+
+        &:hover{
+            cursor: pointer;
+            transform: translateY(-.3rem);
+            @include general.transition(transform);
+            
+        }
+    }
+
+    .user-icon-container {
+        display: general.display('divDisplay');
+        background-color: rgb(223, 223, 223);
+        border-radius: 50%;
+        @extend .icon;
+
+        & .user-icon {
+            margin: 0.6rem;
+            color: white;
+        }
+    }
+}
+
+
+// ----- Arabic -----
+body[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+
+    .section-two .language-container .language-btn-container .language-btn.arabic {
+        margin-right: 0rem;
+    }
+    
+    .section-two .language-container .language-btn-container {
+        gap: .8rem;
+    }
+
+    div#dropMenu-account-container {
+        left: 1.3rem;
+    }
+
+    .account-btn-contaainer {
+        gap: 1rem;
+    }
+
+    .section-two .account-container .dropMenu-account-container .account-btn-contaainer .sign-up {
+        margin-right: 0rem;
+    }
+
+    .section-two .account-container .dropMenu-account-container .account-list-container .account-icon-container {
+        display: inline;
+        margin-left: 0.5rem;
+        margin-right: 0rem;
+    }
+
+    .section-two .account-container .dropMenu-account-container .account-list-container .order-icon-container {
+        display: inline;
+        margin-left: 0.3rem;
+        margin-right: 0rem;
+    }
+
+    button#search-button {
+        margin-left: .5rem;
+    }
+
+    input#search-bar {
+        margin-left: 1rem;
+        padding: .4rem;
+    }
+
+    @media (max-width: 375px) {
+        .mobile {
+            right: 9rem;
+        }
+    }
+}
+
+
+
+.dropMenu-icon-mobile {
+    display: none;
+}
+
+.mobile {
+    z-index: 100;
+    display: flex;
+    right: 0rem;
+    top: 3.3rem;
+    border: 1px solid #d8d8d8;
+    position: absolute;
+    background-color: white;
+    border-radius: 10px;
+    padding: 1rem;
+    gap: 1rem;
+    margin: 0;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: flex-start;
+    width: 0;
+    opacity: 0;
+    display: none;
+
+    .icon, .user-icon-container {
+        background: none;
+        border: none;
+        font-size: 1.3rem;
+        margin: 0;
+        cursor: pointer;
+        color: #333333;
+    }
+
+    .icon-hover:hover {
+        transform: translateY(0rem);
+    }
+
+    .user-icon-container .user-icon {
+        margin: 0.6rem;
+        color: general.$icon-btn-color;
+    }
+
+    .user-icon-container {
+        margin-top: -.6rem;
+    }
+
+    .favorite,
+    .basket,
+    .user-icon-container,
+    .language-icon-container {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        font-size: 1.2rem;
+        color:  general.$icon-btn-color;
+    }
+
+    .mobile .language-container .language-btn-container {
+        top: -2.3rem;
+        gap: 1rem;
+        right: 9rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        align-content: center;
+        flex-wrap: wrap;
+    }
+
+    .language-btn-container-mobile {
+        @extend .language-btn-container;
+    }
+
+    .language-icon-container-cursor,
+    .user-icon-container {
+        cursor: pointer;
+    }
+
+    .language-container .language-btn-container .language-btn.arabic {
+        margin-right: 0rem;
+    }
+
+    .language-container .language-btn-container .language-btn, .language-container .mobile .language-btn-container-mobile .language-btn, .mobile .language-container .language-btn-container-mobile .language-btn {
+        padding: 0.2rem 0rem;
+        width: 18vw;
+    }
+
+    .dropMenu-account-container-mobile {
+        @extend .dropMenu-account-container;
+    }
+
+    .language-container .language-btn-container,.language-container .language-btn-container-mobile, .language-container .language-btn-container-mobile {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s;
+        position: absolute;
+        top: -1.9rem;
+        left: -9.6rem;
+        display: flex;
+        gap: 1rem;
+        background-color: hsl(0, 0%, 100%);
+        padding: 10px 20px;
+        border: 1px hsl(0, 0%, 75%) solid;
+        border-radius: 10px;
+        flex-direction: column;
+    }
+
+    .account-container .dropMenu-account-container .account-btn-contaainer,.account-container .mobile .dropMenu-account-container-mobile .account-btn-contaainer, .mobile .account-container .dropMenu-account-container-mobile .account-btn-contaainer {
+        display: flex;
+        flex-direction: column;
+        gap: .7rem;
+    }
+
+    .account-container .dropMenu-account-container .account-btn-contaainer .sign-up {
+        margin-right: 0;
+    }
+
+    .account-container .dropMenu-account-container, .section-two .account-container .mobile .dropMenu-account-container-mobile, .mobile .section-two .account-container .dropMenu-account-container-mobile {
+        top: 2.8rem;
+        left: -2rem;
+        padding: 0.8rem;
+    }
+}
+
+.brands-header {
+    width: 5rem;
+    .brand-img-container {
+        width: 100%;
+        border-bottom: 1px solid general.$border-color;
+
+        .brands-logo-img  {
+            width: 100%;
+        }
+    }
+
+    .thnyan {
+        border-bottom: none;
+    }
+}
+
+/* عندما تكون اللغة عربية (rtl) */
+body[dir="rtl"] {
+    .dropMenu-icon-mobile {
+        margin-left: 1.5rem;
+    }
+
+    div#language-btn-container-mobile {
+        left: 6rem;
+        top: -1.5rem;
+    }
+
+    @media (max-width: 375px) {
+        .mobile {
+            right: 9rem;
+        }
+    }
+
+    @media (min-width: 376px) and (max-width: 480px) {
+        .mobile {
+            right: 12rem;
+        }
+
+        div#brands {
+            left: 12rem;
+            top: -1rem;
+        }
+    
+        .mobile .account-container .dropMenu-account-container, .mobile .account-container .dropMenu-account-container-mobile, .mobile .section-two .account-container .mobile .dropMenu-account-container-mobile, .mobile .mobile .section-two .account-container .dropMenu-account-container-mobile {
+            top: 2.8rem;
+            left: -1rem;
+            padding: 0.8rem;
+            width: 35vw;
+        }
+
+        input#search-bar {
+            margin-left: 0rem;
+            padding: .4rem;
+        }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px)  {
+        .mobile {
+            right: 33rem;
+        }
+    
+        div#brands {
+            left: 12rem;
+            top: -1rem;
+        }
+    
+        .mobile .account-container .dropMenu-account-container, .mobile .account-container .dropMenu-account-container-mobile, .mobile .section-two .account-container .mobile .dropMenu-account-container-mobile, .mobile .mobile .section-two .account-container .dropMenu-account-container-mobile {
+            top: 2.8rem;
+            left: -1rem;
+            padding: 0.8rem;
+            width: 22vw;
+        }
+    }
+}
+
+.basket-mobile {
+    display: none;
+}
+
+    
+
+@media (max-width: 480px) {
+    .header-container {
+        position: relative;
+    }
+
+    .basket {
+        display: none;
+    }
+
+    .basket-mobile {
+        display: block;
+    }
+
+    .section-one .logo-img {
+        width: 10rem;
+    }
+
+    .section-one {
+        margin-left: 0rem;
+    }
+
+    .section-one .home {
+        display: none;
+    }
+
+    .section-one .about {
+        margin-left: .5rem;
+        white-space: nowrap;
+    }
+
+    .section-two .desktop {
+        display: none;
+    }
+
+    .dropMenu-icon-mobile {
+        display: block;
+        background-color: white;
+        border: none;
+        font-size: 1.3rem;
+        margin-left: .5rem;
+    }    
+
+    .section-two {
+        margin-right: 0.5rem;
+        margin-top: 1.1rem;
+    }
+
+    .section-two form .search-bar.active {
+        width: 6.5rem;
+    }
+
+    .basket {
+        margin: 0;
+        margin-left: .3rem;
+    }
+
+    .mobile .user-icon-container .user-icon {
+        margin: 0;
+    }
+
+    button.favourite.icon.icon-hover {
+        padding: 0;
+    }
+
+    button.account-btn.create-account {
+        padding: .3rem;
+    }
+
+    ul.account-ul {
+        margin: .3rem 0;
+    }
+
+    button.basket.icon.icon-hover, .section-two button.basket.icon-hover.user-icon-container {
+        font-size: 1.5rem;
+        position: absolute;
+        bottom: 1rem;
+        right: 1rem;
+        z-index: 100;
+        background-color: white;
+        padding: 1rem;
+        border-radius: 50%;
+        transform: translateY(0rem);
+        border: 1px solid;
+    }
+
+    .icon-hove {
+        transform: translateY(0rem);   
+    }
+
+    button.img-btn.faHeart {
+        margin-top: .3rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+
+    .header-container {
+        position: relative;
+    }
+
+    .basket {
+        display: none;
+    }
+
+    .basket-mobile {
+        display: block;
+    }
+
+    .mobile .language-container .language-btn-container, .mobile .language-container .language-btn-container-mobile {
+        top: -1.9rem;
+        left: -12.9rem;
+    }
+
+    .section-one .logo-img {
+        width: 10rem;
+    }
+
+    .section-one {
+        margin-left: 0rem;
+    }
+
+    .section-one .home {
+        display: none;
+    }
+
+    .section-one .about {
+        margin-left: .5rem;
+        white-space: nowrap;
+    }
+
+    .section-two .desktop {
+        display: none;
+    }
+
+    .dropMenu-icon-mobile {
+        display: block;
+        background-color: white;
+        border: none;
+        font-size: 1.3rem;
+        margin-left: .5rem;
+    }    
+
+    .section-two {
+        margin-right: 1.5rem;
+        margin-top: 1.1rem;
+    }
+
+    .section-two form .search-bar.active {
+        width: 10rem;
+    }
+
+    .basket {
+        margin: 0;
+        margin-left: .3rem;
+    }
+
+    .mobile .user-icon-container .user-icon {
+        margin: 0;
+    }
+
+    button.favourite.icon.icon-hover {
+        padding: 0;
+    }
+
+    button.account-btn.create-account {
+        padding: .3rem;
+    }
+
+    ul.account-ul {
+        margin: .3rem 0;
+    }
+
+    button.basket.icon.icon-hover, .section-two button.basket.icon-hover.user-icon-container {
+        font-size: 1.5rem;
+        position: absolute;
+        bottom: 1rem;
+        right: 1rem;
+        z-index: 100;
+        background-color: white;
+        padding: 1rem;
+        border-radius: 50%;
+        transform: translateY(0rem);
+        border: 1px solid;
+    }
+
+    .icon-hove {
+        transform: translateY(0rem);   
+    }
+
+    button.img-btn.faHeart {
+        margin-top: .3rem;
+    }
+}
+
+.favourite {
+    position: relative;
+
+    .favorite-count {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: black;
+        color: white;
+        border-radius: 50%;
+        padding: 2px 6px;
+        font-size: 12px;
+    }
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: black;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+}
+
+

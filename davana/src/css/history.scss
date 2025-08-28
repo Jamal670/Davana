@@ -1,0 +1,119 @@
+@use 'general.scss';
+
+.order-history-general-container {
+    border-top: 2px solid general.$border-color;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 3rem 0;
+
+    .order-history-container {
+        width: 60vw;
+        height: auto;
+        
+        .order-history-label {
+            width: 100%;
+            @include general.label();
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
+        }
+
+        .history-table {
+            width: 100%;
+            background-color: general.$lite-background-color;
+            padding: 1rem;
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+            /* justify-content: space-around; */
+            width: 100%;
+        }
+
+        .header-row {
+            color: #232321CC;
+            padding-bottom: 13px;
+            display: flex;
+            width: 100%;
+            justify-content: space-around;
+            border-bottom: 1px solid general.$border-color;
+        }
+
+        .body-row {
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            border-bottom: 1px solid general.$border-color;
+            /* justify-content: space-around; */
+
+            & td {
+                padding: 1rem;
+            }
+
+            & .icon-td {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.4rem;
+            }
+
+            .status-icon {
+                font-size: 0.8rem;
+            }
+        }
+    }
+
+    .nav-btns {
+        display: flex;
+        justify-content: flex-start;
+        gap: 1rem;
+        padding: 1rem;
+
+        & .nav-btn {
+            border: 1px solid general.$border-color;
+            padding: 0.3rem .7rem;
+            background-color: general.$secondary-primary-color;
+            border-radius: 5px;
+
+            &:hover {
+                cursor: pointer;
+            }
+
+            &::after {
+                background-color: general.$primary-color;
+                border:  1px solid general.$primary-color;
+                color: general.$secondary-primary-color;
+            }
+        }
+    }
+}
+
+
+
+@media (max-width: 480px) {
+    .header-item,
+    .table-values-item {
+        font-size: .8rem;
+    }
+    .order-history-general-container .order-history-container {
+        width: 85vw;
+    }
+
+    .order-history-general-container .nav-btns {
+        flex-wrap: wrap;
+    }
+
+    .order-history-general-container .order-history-container .order-history-label {
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .order-history-general-container .order-history-container .body-row td {
+        font-size: .9rem;
+    }
+}

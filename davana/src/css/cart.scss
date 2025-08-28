@@ -1,0 +1,215 @@
+@use './general.scss';
+
+.cart-container {
+    border-top: 2px solid general.$border-color;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    .cart-items {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 5em 0rem;
+        width: 50vw;
+        padding: 1rem 1rem 1rem 2rem;
+
+        .cart-label-container {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: general.$primary-color;
+            width: 80%;
+        }
+
+        .cart-items-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            width: 80%;
+
+            .cart-item {
+                background-color: general.$lite-background-color;
+                display: grid;
+                grid-template-columns: 25% 50% 25%;
+                border-radius: 5px;
+
+                .item-img {
+                    padding: .8rem;
+
+                    & img {
+                        width:100%;
+                        height:100%;
+                        border-radius: 5px;
+                    }
+                }
+
+                .item-details {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    justify-content: space-around;
+                    margin: 2rem 1rem;
+
+                    & #item-name {
+                        font-weight: 600;
+                        font-size: 1.2rem;
+                    }
+                    & #item-price {
+                        font-size: 1.2rem;
+                    }
+                    
+                }
+
+                .x-icon {
+                    position: relative;
+                    cursor: pointer;
+                    & .icon {
+                        position: absolute;
+                        right: 1.2rem;
+                        top: 0.8rem;
+                    }
+                }
+            }
+        }
+
+        .continue-btn {
+            padding: 2rem 0;
+            width: 80%;
+
+            & button {
+                background-color: general.$primary-color;
+                color: general.$secondary-primary-color;
+                border: 1px solid general.$primary-color;
+                padding: 1rem 3rem;
+                font-size: 1rem;
+                border-radius: 3rem;
+                @include general.transition(background-color);
+
+                &:hover {
+                    background-color: general.$secondary-primary-color;
+                    color: general.$primary-color;
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+
+    .order-summary-container {
+        position: relative;
+        width: 100%;
+        .order-summary {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            background-color: general.$lite-background-color;
+            border-bottom-left-radius: 15px;
+
+            display: flex;
+            justify-content: center;
+
+            .order-summary-content-container {
+                padding: 6rem 0;
+                width: 80%;
+
+                .cart-label {
+                    font-size: 1.2rem;
+                    color: general.$primary-color;
+                    font-weight: 700;
+                }
+
+                .section {
+                    padding: 1rem 0;
+                    margin: 1rem 0;
+                    border-top: 1px solid general.$border-color;
+                    border-bottom: 1px solid general.$border-color;
+                }
+
+                .summary-sections-one {
+                    border-bottom : none;
+                }
+
+                .sub-containers {
+                    display: flex;
+                    justify-content: space-between;
+                }
+
+                .sub-label {
+                    color: general.$icon-btn-color;
+                    font-weight: 500;
+                }
+                
+                .sub-label-2 {
+                    font-weight: 700;
+                }
+
+                .btn-container {
+                    width: 100%;
+
+                    & button {
+                        background-color: general.$primary-color;
+                        color: general.$secondary-primary-color;
+                        border: 1px solid general.$primary-color;
+                        width: 100%;
+                        padding: 1rem 3rem;
+                        font-size: 1.2rem;
+                        border-radius: 3rem;
+                        @include general.transition(background-color);
+
+                        &:hover {
+                            background-color: general.$secondary-primary-color;
+                            color: general.$primary-color;
+                            cursor: pointer;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .cart-container .cart-items {
+        margin: 2em 0rem;
+        width: 100vw;
+        padding: 0;
+    }
+
+    .cart-container {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .cart-container .order-summary-container .order-summary {
+        position: static;
+        height: auto;
+    }
+
+    .cart-container .order-summary-container .order-summary .order-summary-content-container {
+        padding: 3rem 0;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .cart-container .cart-items {
+        margin: 2em 0rem;
+        width: 100vw;
+        padding: 0;
+    }
+
+    .cart-container {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .cart-container .order-summary-container .order-summary {
+        position: static;
+        height: auto;
+    }
+
+    .cart-container .order-summary-container .order-summary .order-summary-content-container {
+        padding: 3rem 0;
+    }
+}

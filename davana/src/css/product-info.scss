@@ -1,0 +1,178 @@
+@use './general.scss';
+
+.product-info-container {
+    border-top: 2px solid general.$border-color;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 0;
+
+    .product-container {
+        display: grid;
+        grid-template-columns: 38% 70%;
+        gap: 1.35rem;
+        background: #fff;
+        border-radius: 10px;
+        padding: 1.35rem;
+    }
+    
+    .product-image {
+        flex: 1;
+        img {
+            max-width: 100%;
+            height: 100%;
+            border-radius: 2rem;
+            border: 1px solid #ccc;
+        }
+    }
+    
+    .product-details {
+        flex: 2;
+        display: flex;
+        flex-direction: column;
+    
+        .product-title {
+            font-size: 1.8rem;
+            color: general.$primary-color;
+            font-weight: bold;
+        }
+    
+        .product-price {
+            margin: 0;
+            font-size: 1.5rem;
+            color: green;
+        }
+    
+        .product-description {
+            h2 {
+                font-size: 1.2rem;
+                color: #555;
+                margin-bottom: 10px;
+            }
+
+            ul {
+                list-style: none;
+                padding: 0;
+                li {
+                    margin-bottom: 5px;
+                    font-size: 1rem;
+                    color: #444;
+                }
+            }
+        }
+    
+        .product-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+    
+            .quantity-selector {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+
+                button {
+                    background: #4747FF;
+                    color: #fff;
+                    border: 1px solid #4747FF;
+                    padding: 0.2rem .7rem;
+                    cursor: pointer;
+                    border-radius: 5px;
+                    font-size: 1.1rem;
+
+                    @include general.transition(background-color);
+
+                    &:hover {
+                        background-color: general.$secondary-primary-color;
+                        color: general.$primary-color;
+                    }
+                }
+
+                input {
+                    width: 50px;
+                    text-align: center;
+                    border: 1px solid #ccc;
+                    border-radius: 5px;
+                    padding: 5px;
+
+                    &:focus {
+                        outline: none;
+                    }
+                }
+            }
+
+            .stock-status {
+                font-size: 1rem;
+                font-weight: 500;
+                margin: 0.2rem;
+                color: #666;
+            }
+
+            .add-to-cart {
+                width: 86%;
+                background: general.$primary-color;
+                color: general.$secondary-primary-color;
+                border: 1px solid general.$primary-color;
+                color: #fff;
+                padding: 10px 15px;
+                font-size: 1rem;
+                font-weight: 600;
+                cursor: pointer;
+                border-radius: 5px;
+                text-align: center;
+
+                @include general.transition(background-color);
+
+                &:hover {
+                    background-color: general.$secondary-primary-color;
+                    color: general.$primary-color;
+                }
+            }
+        }
+
+        .quantity {
+            font-weight: 500;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .product-info-container .product-container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-info-container .product-image img {
+        border-radius: 3rem;
+        border-bottom-left-radius: 0;
+    }
+
+    .product-info-container .product-image img {
+        max-width: 80%;
+        box-shadow: 0px 0px 20px 11px #e8e8e8;
+    }
+    .product-info-container .product-image {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .product-info-container .product-details .product-actions .add-to-cart {
+        width: 95%;
+        margin-top: 1rem;
+    }
+
+    .product-info-container .product-details {
+        padding-left: 1rem;
+    }
+
+    .product-description {
+        border-top: 1px solid general.$border-color;
+        border-bottom: 1px solid general.$border-color;
+        margin: 1rem 0;
+    }
+
+    .product-info-container .product-details .quantity {
+        font-size: 1.2rem;
+    }
+}
